@@ -371,3 +371,94 @@ hr {
     overflow: visible !important;
     text-overflow: unset !important;
 }
+
+
+/* Navigation headings */
+
+.nav-heading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #94A3B8;
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+
+/* Sidebar navigation buttons */
+
+[data-testid="stSidebar"] button[kind="secondary"] {
+    background-color: transparent;
+    color: #CBD5E1;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    min-height: 36px;
+    box-shadow: none;
+}
+
+
+[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background-color: #1E293B;
+    color: #FFFFFF;
+    border-color: #334155;
+}
+
+
+[data-testid="stSidebar"] button[kind="primary"] {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #2563EB;
+    border-radius: 6px;
+}
+
+
+[data-testid="stSidebar"] button[kind="primary"]:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+
+/* Navigation text alignment */
+
+[data-testid="stSidebar"] button {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+
+/* Feature cards */
+
+.feature-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 165px;
+    border-top: 4px solid #2563EB;
+}
+
+
+.feature-card h3 {
+    color: #1E293B;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+
+.feature-card p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Metric improvements */
+
+[data-testid="stMetricValue"] {
+    font-size: 24px !important;
+}
+
+
+[data-testid="stMetricLabel"] {
+    font-size: 14px !important;
+}

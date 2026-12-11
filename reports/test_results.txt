@@ -1,0 +1,48 @@
+2026-12-11 20:03:34.964 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_01_original_dataset_preserved (test_advanced.TestAdvancedFeatures.test_01_original_dataset_preserved) ... ok
+test_02_no_records_lost (test_advanced.TestAdvancedFeatures.test_02_no_records_lost) ... ok
+test_03_cleaned_score_range (test_advanced.TestAdvancedFeatures.test_03_cleaned_score_range) ... ok
+test_04_score_correction (test_advanced.TestAdvancedFeatures.test_04_score_correction) ... ok
+test_05_uploaded_score_correction (test_advanced.TestAdvancedFeatures.test_05_uploaded_score_correction) ... ok
+test_06_missing_target_column (test_advanced.TestAdvancedFeatures.test_06_missing_target_column) ... ok
+test_07_empty_dataset (test_advanced.TestAdvancedFeatures.test_07_empty_dataset) ... ok
+test_08_invalid_attendance (test_advanced.TestAdvancedFeatures.test_08_invalid_attendance) ... ok
+test_09_model_feature_count (test_advanced.TestAdvancedFeatures.test_09_model_feature_count) ... ok
+test_10_valid_prediction (test_advanced.TestAdvancedFeatures.test_10_valid_prediction) ... ok
+test_11_prediction_consistency (test_advanced.TestAdvancedFeatures.test_11_prediction_consistency) ... ok
+test_12_what_if_without_changes (test_advanced.TestAdvancedFeatures.test_12_what_if_without_changes) ... ok
+test_13_what_if_modified_inputs (test_advanced.TestAdvancedFeatures.test_13_what_if_modified_inputs) ... ok
+test_14_original_student_unchanged (test_advanced.TestAdvancedFeatures.test_14_original_student_unchanged) ... ok
+test_15_scenario_generation (test_advanced.TestAdvancedFeatures.test_15_scenario_generation) ... ok
+test_16_scenario_limits (test_advanced.TestAdvancedFeatures.test_16_scenario_limits) ... ok
+test_17_scenario_predictions (test_advanced.TestAdvancedFeatures.test_17_scenario_predictions) ... ok
+test_18_achievable_target (test_advanced.TestAdvancedFeatures.test_18_achievable_target) ... ok
+test_19_unachievable_target (test_advanced.TestAdvancedFeatures.test_19_unachievable_target) ... ok
+test_20_best_plan_effort (test_advanced.TestAdvancedFeatures.test_20_best_plan_effort) ... ok
+test_21_shap_model_compatibility (test_advanced.TestAdvancedFeatures.test_21_shap_model_compatibility) ... ok
+test_22_shap_feature_count (test_advanced.TestAdvancedFeatures.test_22_shap_feature_count) ... 2026-12-11 20:03:35.708 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-11 20:03:35.727 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+ok
+test_23_shap_reconstruction (test_advanced.TestAdvancedFeatures.test_23_shap_reconstruction) ... ok
+test_24_model_comparison_report (test_advanced.TestAdvancedFeatures.test_24_model_comparison_report) ... ok
+test_25_evaluation_report_consistency (test_advanced.TestAdvancedFeatures.test_25_evaluation_report_consistency) ... ok
+test_academic_suggestions (test_project.TestStudentAnalytics.test_academic_suggestions) ... ok
+test_attendance_range (test_project.TestStudentAnalytics.test_attendance_range) ... ok
+test_dataset_not_empty (test_project.TestStudentAnalytics.test_dataset_not_empty) ... ok
+test_evaluation_metrics (test_project.TestStudentAnalytics.test_evaluation_metrics) ... ok
+test_evaluation_reports (test_project.TestStudentAnalytics.test_evaluation_reports) ... ok
+test_finite_numeric_values (test_project.TestStudentAnalytics.test_finite_numeric_values) ... ok
+test_invalid_dataset (test_project.TestStudentAnalytics.test_invalid_dataset) ... ok
+test_missing_values (test_project.TestStudentAnalytics.test_missing_values) ... ok
+test_model_features (test_project.TestStudentAnalytics.test_model_features) ... ok
+test_model_prediction (test_project.TestStudentAnalytics.test_model_prediction) ... ok
+test_multiple_predictions (test_project.TestStudentAnalytics.test_multiple_predictions) ... ok
+test_performance_level (test_project.TestStudentAnalytics.test_performance_level) ... ok
+test_prepare_data (test_project.TestStudentAnalytics.test_prepare_data) ... ok
+test_required_columns (test_project.TestStudentAnalytics.test_required_columns) ... ok
+test_study_hours_range (test_project.TestStudentAnalytics.test_study_hours_range) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.063s
+
+OK

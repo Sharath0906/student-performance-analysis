@@ -570,6 +570,7 @@ def model_evaluation():
 
 
 # Main prediction page
+
 def prediction_page():
 
     st.title("Student Performance Prediction")
@@ -580,71 +581,114 @@ def prediction_page():
     )
 
     st.caption(
-        "Educational demonstration using a previously trained model."
+        "Machine learning based examination score estimation."
     )
 
-    tab1, tab2 = st.tabs([
-        "Predict Performance",
-        "Model Evaluation"
-    ])
+    if not model_path.exists():
 
-    with tab1:
+        st.error("Trained machine learning model not found.")
 
-        if not model_path.exists():
+        st.write("Run the following command:")
 
-            st.error("Trained machine learning model not found.")
+        st.code("python train_model.py")
 
-            st.write("Run the following command:")
+        logger.warning("Trained model file is missing.")
 
-            st.code("python train_model.py")
+        return
 
-            logger.warning("Trained model file is missing.")
+    try:
 
-        else:
+        model = load_model(
+            str(model_path),
+            model_path.stat().st_mtime_ns
+        )
 
-            try:
+        input_df, submitted = student_input()
 
-                model = load_model(
-                    str(model_path),
-                    model_path.stat().st_mtime_ns
+        if submitted:
+
+            st.session_state["prediction_input"] = input_df
+
+        if "prediction_input" in st.session_state:
+
+            with st.spinner("Predicting exam score..."):
+
+                show_prediction(
+                    model,
+                    st.session_state["prediction_input"]
                 )
 
-                input_df, submitted = student_input()
+            st.divider()
 
-                if submitted:
+            st.subheader("Explore Your Prediction")
 
-                    st.session_state["prediction_input"] = input_df
+            st.write(
+                "Use the advanced analytics tools to "
+                "understand and explore your predicted score."
+            )
 
-                if "prediction_input" in st.session_state:
+            col1, col2, col3 = st.columns(3)
 
-                    with st.spinner("Predicting exam score..."):
+            with col1:
 
-                        show_prediction(
-                            model,
-                            st.session_state["prediction_input"]
-                        )
+                st.markdown("**What-if Analysis**")
 
-            except Exception:
-
-                logger.exception("Model loading or prediction failed.")
-
-                st.error(
-                    "Unable to generate a prediction. "
-                    "Check the trained model and application logs."
+                st.caption(
+                    "Explore changes in academic factors."
                 )
 
-    with tab2:
+                st.button(
+                    "Explore Scenarios",
+                    key="open_whatif",
+                    use_container_width=True,
+                    on_click=open_page,
+                    args=("What-if Analysis",)
+                )
 
-        try:
+            with col2:
 
-            model_evaluation()
+                st.markdown("**Target Score Planner**")
 
-        except Exception:
+                st.caption(
+                    "Explore possible paths to a target score."
+                )
 
-            logger.exception(
-                "Model evaluation could not be displayed."
-            )
+                st.button(
+                    "Create a Plan",
+                    key="open_planner",
+                    use_container_width=True,
+                    on_click=open_page,
+                    args=("Target Score Planner",)
+                )
 
-            st.error(
-                "Unable to display model evaluation reports."
-            )
+            with col3:
+
+                st.markdown("**Explainable AI**")
+
+                st.caption(
+                    "Understand individual feature contributions."
+                )
+
+                st.button(
+                    "Explain Prediction",
+                    key="open_explanation",
+                    use_container_width=True,
+                    on_click=open_page,
+                    args=("Prediction Explanation",)
+                )
+
+    except Exception:
+
+        logger.exception(
+            "Model loading or prediction failed."
+        )
+
+        st.error(
+            "Unable to generate a prediction. "
+            "Check the application logs."
+        )
+
+
+def open_page(page):
+
+    st.session_state["navigation"] = page

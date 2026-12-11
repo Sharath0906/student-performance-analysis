@@ -6,13 +6,15 @@ import numpy as np
 from pathlib import Path
 from io import BytesIO
 
-from utils import dashboard, ui
+from utils import dashboard, ui, prediction
+from utils import what_if, target_planner, explainability
 from utils.filters import apply_filters, reset_filters
 from utils.data_loader import prepare_data
 from utils.logger import logger
 
 
-# Page configuration
+# Application configuration
+
 st.set_page_config(
     page_title="Student Analytics",
     page_icon="🎓",
@@ -22,6 +24,7 @@ st.set_page_config(
 
 
 # Project paths
+
 project_folder = Path(__file__).resolve().parent
 
 dataset_path = (
@@ -30,46 +33,48 @@ dataset_path = (
 
 
 # Load default dataset
+
 @st.cache_data(max_entries=3)
 def load_data(file_path, modified_time):
 
     return pd.read_csv(file_path)
 
 
-# Load and preprocess uploaded dataset
+# Load uploaded dataset
+
+@st.cache_data(max_entries=3)
 def load_uploaded_data(file_content):
 
-    uploaded_df = pd.read_csv(
-        BytesIO(file_content)
-    )
+    df = pd.read_csv(BytesIO(file_content))
 
-    return prepare_data(uploaded_df)
+    return prepare_data(df)
 
 
-# Validate dashboard dataset
+# Validate student dataset
+
 def validate_dataset(df):
 
     required_columns = [
         "Hours_Studied",
         "Attendance",
-        "Sleep_Hours",
-        "Previous_Scores",
-        "Tutoring_Sessions",
-        "Physical_Activity",
-        "Exam_Score",
-        "Gender",
-        "School_Type",
-        "Motivation_Level",
-        "Family_Income",
-        "Teacher_Quality",
-        "Internet_Access",
         "Parental_Involvement",
         "Access_to_Resources",
         "Extracurricular_Activities",
+        "Sleep_Hours",
+        "Previous_Scores",
+        "Motivation_Level",
+        "Internet_Access",
+        "Tutoring_Sessions",
+        "Family_Income",
+        "Teacher_Quality",
+        "School_Type",
         "Peer_Influence",
+        "Physical_Activity",
         "Learning_Disabilities",
         "Parental_Education_Level",
         "Distance_from_Home",
+        "Gender",
+        "Exam_Score",
         "Performance_Level",
         "Attendance_Level",
         "Result"
@@ -83,8 +88,8 @@ def validate_dataset(df):
     if missing_columns:
 
         raise ValueError(
-            "Missing columns: " +
-            ", ".join(missing_columns)
+            "Missing columns: "
+            + ", ".join(missing_columns)
         )
 
     if df.empty:
@@ -117,7 +122,9 @@ def validate_dataset(df):
                 f"{column} contains missing values."
             )
 
-        if not np.isfinite(df[column].to_numpy(dtype=float)).all():
+        if not np.isfinite(
+            df[column].to_numpy(dtype=float)
+        ).all():
 
             raise ValueError(
                 f"{column} contains invalid numerical values."
@@ -135,10 +142,25 @@ def validate_dataset(df):
             "Study hours cannot be negative."
         )
 
+    if not df["Sleep_Hours"].between(0, 24).all():
+
+        raise ValueError(
+            "Sleep hours must be between 0 and 24."
+        )
+
+    # Validate examination scores
+
+    if not df["Exam_Score"].between(0, 100).all():
+
+        raise ValueError(
+        "Examination scores must be between 0 and 100."
+    )
+
     return df
 
 
-# Clear uploaded dataset and filters
+# Reset dataset and filters
+
 def reset_dataset():
 
     reset_filters()
@@ -148,7 +170,8 @@ def reset_dataset():
     st.session_state.pop("uploaded_content", None)
 
 
-# Dataset selection
+# Select default or uploaded dataset
+
 def get_dataset():
 
     st.sidebar.subheader("Dataset")
@@ -158,7 +181,10 @@ def get_dataset():
         type=["csv"],
         key="student_csv",
         on_change=reset_dataset,
-        help="Upload a CSV file with the original dataset columns."
+        help=(
+            "Upload a CSV file containing "
+            "the original student dataset columns."
+        )
     )
 
     try:
@@ -167,10 +193,10 @@ def get_dataset():
 
             file_content = uploaded_file.getvalue()
 
-            # Cache uploaded data within the current user session
             if (
-                "uploaded_data" not in st.session_state or
-                st.session_state.get("uploaded_content") != file_content
+                "uploaded_data" not in st.session_state
+                or st.session_state.get("uploaded_content")
+                != file_content
             ):
 
                 df = load_uploaded_data(file_content)
@@ -179,9 +205,13 @@ def get_dataset():
 
                 st.session_state["uploaded_data"] = df
 
-                st.session_state["uploaded_content"] = file_content
+                st.session_state["uploaded_content"] = (
+                    file_content
+                )
 
-                logger.info("Custom dataset loaded successfully.")
+                logger.info(
+                    "Custom dataset loaded successfully."
+                )
 
             else:
 
@@ -189,6 +219,11 @@ def get_dataset():
 
             st.sidebar.success(
                 "Custom dataset loaded"
+            )
+
+            st.sidebar.caption(
+                "Uploaded data is used for analysis only. "
+                "The trained model remains unchanged."
             )
 
         else:
@@ -234,7 +269,7 @@ def get_dataset():
     ) as error:
 
         logger.warning(
-            "Dataset validation or parsing failed."
+            f"Dataset validation failed: {error}"
         )
 
         st.error(
@@ -257,21 +292,9 @@ def get_dataset():
         st.stop()
 
 
-# Navigation labels
-pages = {
-    "Home": "🏠 Home",
-    "Dataset": "📁 Dataset",
-    "Performance Analysis": "📊 Performance Analysis",
-    "Factor Analysis": "📈 Factor Analysis",
-    "Correlation Analysis": "🔗 Correlation Analysis",
-    "Academic Risk": "⚠️ Academic Risk",
-    "Prediction": "🤖 Prediction",
-    "About": "ℹ️ About"
-}
+# Data analytics pages
 
-
-# Dashboard page functions
-page_functions = {
+analytics_pages = {
     "Home": dashboard.home_page,
     "Dataset": dashboard.dataset_page,
     "Performance Analysis": dashboard.performance_page,
@@ -281,93 +304,133 @@ page_functions = {
 }
 
 
+# Prediction and project information pages
+
+advanced_pages = {
+    "Prediction": prediction.prediction_page,
+    "What-if Analysis": what_if.what_if_page,
+    "Target Score Planner": target_planner.target_planner_page,
+    "Prediction Explanation": explainability.explanation_page,
+    "Model Evaluation": dashboard.model_evaluation_page,
+    "About": dashboard.about_page
+}
+
+
+# Display dataset selection summary
+
+def show_filter_summary(df, filtered_df):
+
+    total_students = len(df)
+
+    selected_students = len(filtered_df)
+
+    selected_percentage = (
+        selected_students / total_students
+        if total_students > 0 else 0
+    )
+
+    st.sidebar.divider()
+
+    st.sidebar.metric(
+        "Selected Students",
+        f"{selected_students:,}"
+    )
+
+    st.sidebar.caption(
+        f"Total records: {total_students:,}"
+    )
+
+    st.sidebar.progress(
+        selected_percentage
+    )
+
+    st.sidebar.caption(
+        f"{selected_percentage * 100:.1f}% "
+        "of records selected"
+    )
+
+
+# Display data analytics pages
+
+def show_analytics_page(page):
+
+    df = get_dataset()
+
+    st.sidebar.divider()
+
+    filtered_df = apply_filters(df)
+
+    show_filter_summary(
+        df,
+        filtered_df
+    )
+
+    ui.sidebar_footer()
+
+    if filtered_df.empty:
+
+        st.warning(
+            "No students match the selected filters. "
+            "Try changing or resetting the filters."
+        )
+
+        return
+
+    if page == "Home":
+
+        ui.show_header()
+
+    analytics_pages[page](filtered_df)
+
+
+# Display advanced pages
+
+def show_advanced_page(page):
+
+    ui.sidebar_footer()
+
+    advanced_pages[page]()
+
+
 # Main application
+
 def main():
 
-    # Load professional UI
     ui.load_css()
 
     ui.sidebar_brand()
 
     st.sidebar.divider()
 
-    # Navigation
-    page = st.sidebar.radio(
-        "Navigation",
-        options=list(pages.keys()),
-        format_func=lambda name: pages[name],
-        key="navigation"
-    )
+    page = ui.navigation_menu()
 
     st.sidebar.divider()
 
-    # Prediction does not require the dashboard dataset
-    if page == "Prediction":
+    if page in analytics_pages:
 
-        ui.sidebar_footer()
+        show_analytics_page(page)
 
-        dashboard.prediction_page()
+    elif page in advanced_pages:
 
-    # About does not require the dashboard dataset
-    elif page == "About":
+        show_advanced_page(page)
 
-        ui.sidebar_footer()
-
-        dashboard.about_page()
-
-    # Dashboard analysis pages
     else:
 
-        df = get_dataset()
-
-        st.sidebar.divider()
-
-        filtered_df = apply_filters(df)
-
-        st.sidebar.divider()
-
-        st.sidebar.metric(
-            "Selected Students",
-            f"{len(filtered_df):,}"
+        st.error(
+            "The selected page is not available."
         )
 
-        st.sidebar.caption(
-            f"Total records: {len(df):,}"
+        st.button(
+            "Return to Home",
+            on_click=ui.change_page,
+            args=("Home",)
         )
-
-        selected_percentage = (
-            len(filtered_df) / len(df)
-        )
-
-        st.sidebar.progress(
-            selected_percentage
-        )
-
-        st.sidebar.caption(
-            f"{selected_percentage * 100:.1f}% of records selected"
-        )
-
-        ui.sidebar_footer()
-
-        if filtered_df.empty:
-
-            st.warning(
-                "No students match the selected filters. "
-                "Try changing or resetting the filters."
-            )
-
-        else:
-
-            if page == "Home":
-
-                ui.show_header()
-
-            page_functions[page](filtered_df)
 
     ui.show_footer()
 
 
-# Application entry point
+# Start application
+
 if __name__ == "__main__":
 
     try:
@@ -382,5 +445,6 @@ if __name__ == "__main__":
 
         st.error(
             "An unexpected error occurred. "
-            "Please check the application logs and try again."
+            "Please check the application logs "
+            "and try again."
         )
