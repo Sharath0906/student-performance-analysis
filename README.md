@@ -108,6 +108,28 @@ in the reports folder.
 The application also includes actual vs predicted score
 visualization and prediction error analysis.
 
+
+### Model Comparison
+
+| Model | Cross-validation RMSE |
+|---|---:|
+| Ridge Regression | 2.0525 |
+| Linear Regression | 2.0525 |
+| Gradient Boosting | 2.1928 |
+| Random Forest | 2.3990 |
+| Decision Tree | 3.3544 |
+
+Ridge Regression was selected as the final model.
+Linear Regression achieved nearly identical performance.
+
+Most predictions were close to the actual examination
+scores, although the model underestimated some higher
+scores.
+
+This shows that the model performs well for many records
+but still has room for improvement.
+
+
 ## Application Pages
 
 | Page | Description |
