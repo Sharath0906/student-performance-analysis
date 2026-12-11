@@ -279,22 +279,39 @@ not for making actual academic decisions.
 - Add database integration.
 - Generate downloadable PDF reports.
 - Deploy the application online.
+git 
 
-## Author
+## System Architecture
 
-Sharath
+The application is divided into two main parts: data analysis
+and machine learning. Both are integrated into a Streamlit
+dashboard for visualization, analysis and prediction.
 
-Computer Science and Engineering (Data Science)
+```mermaid
+flowchart TD
+    A[Student Dataset] --> B[Data Cleaning]
+    A --> C[Feature Preprocessing]
 
-## ARCHITECTURE
- Student Dataset
-        |
-Data Cleaning and Preprocessing
-         |
-        EDA
-         |
-Model Training and Evaluation
-        |
-Streamlit Dashboard
-        |
-Prediction and Reports
+    B --> D[Cleaned Dataset]
+    D --> E[Exploratory Data Analysis]
+    E --> F[Charts and Statistical Analysis]
+
+    C --> G[Model Training]
+    G --> H[Cross Validation]
+    H --> I[Best Model Selection]
+    I --> J[Model Evaluation]
+    I --> K[Saved Ridge Regression Model]
+
+    F --> L[Streamlit Application]
+    J --> L
+    K --> L
+
+    L --> M[Interactive Dashboard]
+    L --> N[Student Score Prediction]
+    L --> O[Academic Risk Analysis]
+
+    N --> P[Academic Suggestions]
+    M --> Q[Downloadable Reports]
+    N --> Q
+    O --> Q
+```
