@@ -1,0 +1,6 @@
+Model,CV_RMSE
+Ridge Regression,2.052492295972691
+Linear Regression,2.052512485860656
+Gradient Boosting,2.192777023575012
+Random Forest,2.399037910132059
+Decision Tree,3.3544282057344637

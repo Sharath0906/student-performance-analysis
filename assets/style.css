@@ -1,0 +1,373 @@
+
+/* Main application */
+
+.stApp {
+    background-color: #F8FAFC;
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1500px;
+}
+
+
+/* Main headings */
+
+h1 {
+    color: #0F172A;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+h2 {
+    color: #1E293B;
+    font-weight: 650;
+}
+
+h3 {
+    color: #334155;
+    font-weight: 600;
+}
+
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #0F172A;
+    border-right: 1px solid #334155;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] small {
+    color: #E2E8F0;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #334155;
+}
+
+
+/* Sidebar navigation */
+
+[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 5px;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding: 9px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: #1E293B;
+}
+
+[data-testid="stSidebar"]
+div[role="radiogroup"] label:has(input:checked) {
+    background-color: #2563EB;
+}
+
+
+/* Sidebar input controls */
+
+[data-testid="stSidebar"] input {
+    color: #1E293B;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] p,
+[data-testid="stSidebar"] [data-baseweb="select"] span {
+    color: #1E293B;
+}
+
+
+/* Sidebar file uploader */
+
+[data-testid="stSidebar"]
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #1E293B;
+    border: 1px dashed #64748B;
+    border-radius: 10px;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stFileUploaderDropzone"] span {
+    color: #E2E8F0;
+}
+
+
+/* KPI metric cards */
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #2563EB;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.09);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B;
+    font-size: 14px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+
+/* Sidebar KPI cards */
+
+[data-testid="stSidebar"] [data-testid="stMetric"] {
+    background-color: #1E293B;
+    border-color: #334155;
+    border-left-color: #60A5FA;
+}
+
+[data-testid="stSidebar"] [data-testid="stMetricValue"] {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
+    color: #CBD5E1;
+}
+
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #2563EB;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background-color: #1D4ED8;
+    color: #FFFFFF;
+    border-color: #1D4ED8;
+}
+
+.stButton > button p,
+.stDownloadButton > button p,
+.stFormSubmitButton > button p {
+    color: #FFFFFF;
+}
+
+
+/* Plotly charts */
+
+[data-testid="stPlotlyChart"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+
+/* Dataframes */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* Input forms */
+
+[data-testid="stForm"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+/* Tabs */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #2563EB;
+}
+
+
+/* Progress bars */
+
+.stProgress [role="progressbar"] {
+    border-radius: 10px;
+}
+
+
+/* Notifications */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+
+/* Horizontal dividers */
+
+hr {
+    border-color: #E2E8F0;
+}
+
+
+/* Sidebar branding */
+
+.brand-title {
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 3px;
+}
+
+.brand-subtitle {
+    color: #94A3B8;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* Application header */
+
+.app-header {
+    background: linear-gradient(
+        120deg,
+        #0F172A,
+        #1E40AF
+    );
+    padding: 25px 30px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.app-header h2 {
+    color: #FFFFFF;
+    margin: 0;
+    font-size: 26px;
+}
+
+.app-header p {
+    color: #DBEAFE;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+
+/* Footer */
+
+.app-footer {
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+
+/* Responsive layout */
+
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .app-header {
+        padding: 18px;
+    }
+
+    .app-header h2 {
+        font-size: 21px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+    }
+}
+
+/* Fix file uploader button */
+[data-testid="stSidebar"] [data-testid="stFileUploader"] button {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: 1px solid #2563EB !important;
+}
+
+/* Fix upload button text and icons */
+[data-testid="stSidebar"] [data-testid="stFileUploader"] button * {
+    color: #FFFFFF !important;
+}
+
+/* Upload button hover effect */
+[data-testid="stSidebar"] [data-testid="stFileUploader"] button:hover {
+    background-color: #1D4ED8 !important;
+}
+
+/* Fix sidebar alert text */
+[data-testid="stSidebar"] [data-testid="stAlert"] p {
+    color: #1E293B !important;
+}
+
+/* Fix uploaded filename visibility */
+[data-testid="stSidebar"] [data-testid="stFileUploaderFileName"] {
+    color: #F8FAFC !important;
+}
+
+/* Fix help icon visibility */
+[data-testid="stSidebar"] [data-testid="stTooltipIcon"] svg {
+    color: #CBD5E1 !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 24px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 14px !important;
+}
+
+[data-testid="stMetric"] {
+    padding: 12px !important;
+}
+
+[data-testid="stMetricValue"] > div {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+}
