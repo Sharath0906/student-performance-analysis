@@ -1,5 +1,13 @@
 # Student Performance Analytics and Academic Decision Support System
 
+## Live Application
+
+Access the deployed application here:
+
+[Launch AI-AcademIQ](https://ai-academiq.streamlit.app/)
+
+The application is hosted on Streamlit Community Cloud.
+
 A machine learning and data analytics application for understanding student academic performance, predicting examination scores and exploring possible academic improvement scenarios.
 
 ## About the Project
