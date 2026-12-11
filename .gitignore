@@ -43,3 +43,6 @@ backup_v3/
 
 # Portfolio screenshots
 screenshots/
+
+# Local debugging scripts
+/check_shap.py
