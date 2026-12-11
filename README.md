@@ -104,6 +104,27 @@ The additional analytical columns are Performance_Level, Attendance_Level and Re
 
 The pass rate and academic risk count are calculated using the thresholds defined in the application.
 
+
+
+### Dataset Attribution and License
+
+- Dataset: Student Performance Factors
+- Published by: lainguyn123
+- Platform: Kaggle
+- License: CC0 1.0 Universal (Public Domain)
+- Dataset Source: https://www.kaggle.com/datasets/lainguyn123/student-performance-factors
+- License Details: https://creativecommons.org/publicdomain/zero/1.0/
+
+The dataset is used for exploratory data analysis,
+machine learning and academic performance prediction.
+
+The original dataset is preserved without modification.
+The cleaned dataset includes missing-value handling,
+exam score correction and additional analytical columns.
+
+Credit is given to the original dataset publisher.
+
+
 ## Machine Learning
 
 I compared five regression algorithms to identify the model that performed best on the dataset.
